@@ -24,6 +24,8 @@
   "Which app did you mean?" when it was first taken for a request to open something.
 - **Fix:** Skyfall asks which control you mean when it is not sure or two have the same
   name, instead of clicking one of them, and your "yes" goes on with the whole request.
+- **Fix:** "Click on Save", or a click asked for in another language, clicks the one button
+  with that name at once and stops there. Skyfall could go on and type the request into a field.
 - **Fix:** searching finds the page's own search box on sites such as YouTube and GitHub.
 - **Fix:** the beginning of a sentence said right after another one is no longer lost.
 - **Fix:** a short loss of the connection no longer stops a model download: Skyfall tries

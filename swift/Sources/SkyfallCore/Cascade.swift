@@ -1612,7 +1612,11 @@ private func ruleStages(
     }
 
     // Stage 1: rule match, no model.
-    let matches = ruleMatches(elements, phrase: phrase)
+    var matches = ruleMatches(elements, phrase: phrase)
+    // "Click on Save", "Klick auf Sichern": the phrase still has words around the name.
+    if matches.isEmpty, let target = Language.clickTarget(args.task) {
+        matches = ruleMatches(elements, phrase: normalizeLabel(target))
+    }
     timings.ruleMs = elapsedMsPublic(instantStarted)
     if matches.count == 1 {
         let element = elements[matches[0]]
